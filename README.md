@@ -25,6 +25,20 @@
 | AeBAD-S | 航空发动机叶片表面 | 1 | 2,160 | 像素掩膜 |
 | ELPV | 太阳能电池片电致发光 | 2 | 2,624 | 图像级标签 |
 | DAGM（2007） | 工业表面检测的合成灰度纹理图。10 个纹理子类模拟不同的表面和缺陷。 | 10 | 16,100 | 像素掩膜（椭圆弱标注） |
+| KSDD2 | 工业金属表面微缺陷（KolektorSDD2 原始划分） | 1 | 3,335 | 像素掩膜 |
+| KSDD2（VisualAD-Author） | 工业金属表面微缺陷（VisualAD 作者均衡整理版） | 1 | 712 | 像素掩膜 |
+| MTD | 磁瓦表面缺陷（5 类缺陷合并） | 1 | 1,344 | 像素掩膜 |
+| RSDD | 钢轨表面缺陷（Metal15） | 1 | 774 | 像素掩膜 |
+
+- **KSDD2 / KolektorSDD（SDD）**：KolektorSDD2 是独立发布的第二代数据集，与 KolektorSDD 不是同一批图像。KSDD2（VisualAD-Author）是 KSDD2 的均衡整理版，两行不要合并计数。
+
+### 合成训练数据
+
+| 数据集／版本 | 图像内容 | 类别数 | 总图数 | 标注类型 |
+| --- | --- | ---: | ---: | --- |
+| AnomalyVFM_Synthetic_Dataset | 合成正常／异常图像对（仅用于训练） | 1 | 56,406 | 像素掩膜 |
+
+- **AnomalyVFM_Synthetic_Dataset**：只作合成异常训练数据，不作测试集，不要和评测集混合报告结果。
 
 ### 工业多分类
 
@@ -56,6 +70,15 @@
 | Kvasir（Kvasir-SEG） | 结肠内镜息肉 | 1 | 1,000 | 像素掩膜 |
 | Endo（EndoTect 2020 测试集） | 结直肠内镜息肉，EndoTect 2020 分割任务。 | 1 | 200 | 像素掩膜（息肉）及边界框 |
 | ISBI（ISIC 2016 Part 1） | ISBI 2016 / ISIC Part 1 的皮肤镜图像，用于分割皮肤病灶。 | 1 | 379 | 像素掩膜（皮肤病灶） |
+| Br35H | 脑肿瘤 MRI 切片 | 1 | 3,000 | 图像级标签 |
+| CVC-300 | 结肠内镜息肉 | 1 | 60 | 像素掩膜 |
+| TN3K | 甲状腺结节超声图像 | 1 | 614 | 像素掩膜 |
+| OCT17 | 视网膜 OCT 切片（Kermany） | 1 | 968 | 图像级标签 |
+| HIS | 组织病理学图像 | 1 | 1,997 | 图像级标签 |
+
+- **BrainTumor / BrainMRI 命名对调**：本页的 BrainTumor（253 张，仅图像级标签）在部分实测代码中的目录名为 `BrainMRI`；本页的 BrainMRI（BMAD，测试 3,715 张，有像素掩膜）常用目录名为 `Brain_AD` 或 `BMAD-Brain`。对照实验结果时先按图数核对是哪一套。
+- **其他常见目录名**：LiverCT、RESC 在实测代码中常写作 `BMAD-Liver`、`BMAD-Retina`；ISBI（ISIC 2016 Part 1）常写作 `ISIC`；KolektorSDD 常写作 `KSDD`，部分环境另有 340 张的版本，本页按 399 张登记。
+- **Br35H / BrainTumor / BrainMRI**：三者都是脑部 MRI，但来源和图数不同，分别登记。Br35H 此前未在本页登记，但组内《零样本异常检测 Baseline 实验索引》的图像级表中已有使用。
 
 ### 医学多分类
 
@@ -118,6 +141,11 @@
 | AeBAD-S | 521 / 0 | 490 / 1,149 / 0 | 1,011 / 1,149 | 1.27 GiB | [AeBAD 作者项目](https://github.com/zhangzilongc/MMR) |
 | ELPV | 1,206 / 0 | 302 / 1,116 / 0 | 1,508 / 1,116 | 86.1 MiB | [ELPV 标注分布](https://www.dmi.unict.it/ortis/download.php?file=85182507500.pdf&name=2024_EELPV.pdf) |
 | DAGM（2007） | 8,050 / 0 | 6,996 / 1,054 / 0 | 14,000 / 2,100 | 5.49 GiB | [DAGM 2007 官方说明](https://hci.iwr.uni-heidelberg.de/content/weakly-supervised-learning-industrial-optical-inspection) |
+| KSDD2 | 2,331 / 0 | 894 / 110 / 0 | 2,979 / 356 | 813.1 MiB | [KolektorSDD2 官方说明](https://www.vicos.si/resources/kolektorsdd2/) |
+| KSDD2（VisualAD-Author） | 0 / 0 | 356 / 356 / 0 | 356 / 356 | 826.1 MiB | [VisualAD 作者仓库](https://github.com/7HHHHH/VisualAD) |
+| MTD | 0 / 0 | 952 / 392 / 0 | 952 / 392 | 50.6 MiB | [MTD 作者仓库](https://github.com/abin24/Magnetic-tile-defect-datasets.) |
+| RSDD | 0 / 0 | 387 / 387 / 0 | 387 / 387 | 580.7 MiB | [MoECLIP 作者仓库](https://github.com/CoCoRessa/MoECLIP) |
+| AnomalyVFM_Synthetic_Dataset | 56,406 / 0 | 0 / 0 / 0 | 28,203 / 28,203 | 87.52 GiB | [AnomalyVFM 项目主页](https://maticfuc.github.io/anomaly_vfm/) |
 
 **本地统计说明**
 
@@ -136,6 +164,12 @@
 - **AeBAD-S**：作者发布的训练划分为 good 类。
 - **ELPV**：按原清单的二分类计数，缺陷概率为 0 的 1,508 张归入正常，其余 1,116 张归入异常。
 - **DAGM（2007）**：据 Labels.txt，训练图中正常 7,004 张、异常 1,046 张。压缩包的两套副本只计一份。椭圆掩膜标出缺陷的大致位置。
+- **KSDD2**：全量与文件大小按本地目录实测统计。训练目录另含 2 个无 GT 的副本，未计入 2,331。
+- **KSDD2（VisualAD-Author）**：VisualAD 作者整理的正常、异常各 356 张的均衡版本，全部列作测试图。
+- **MTD**：磁瓦 5 类缺陷合并为异常，全部列作测试图。
+- **RSDD**：采用 Metal15 子集，正常、异常各 387 张，全部列作测试图。公开资料链接至 MoECLIP 作者仓库。
+- **AnomalyVFM_Synthetic_Dataset**：共 28,203 组正常图、异常图与掩码，全部作训练数据，不作测试集。
+- **KSDD2 至 AnomalyVFM 五行**：来源为组内《2D 零样本异常检测数据集覆盖对照》中的本地实测环境统计，V2 补录。
 
 </details>
 
@@ -180,6 +214,11 @@
 | Kvasir（Kvasir-SEG） | 0 / 0 | 0 / 1,000 / 0 | 0 / 1,000 | 412.6 MiB | [Kvasir-SEG 论文](https://arxiv.org/abs/1911.07069) |
 | Endo（EndoTect 2020 测试集） | 0 / 0 | 0 / 200 / 0 | 0 / 200 | 66.1 MiB | [EndoTect 2020 项目](https://github.com/simula/icpr-endotect-2020) |
 | ISBI（ISIC 2016 Part 1） | 0 / 0 | 0 / 379 / 0 | 0 / 379 | 231.0 MiB | [ISIC 2016 官方挑战](https://challenge.isic-archive.com/landing/2016/) |
+| Br35H | 0 / 0 | 1,500 / 1,500 / 0 | 1,500 / 1,500 | 65.7 MiB | [Br35H（Kaggle）](https://www.kaggle.com/datasets/ahmedhamada0/brain-tumor-detection) |
+| CVC-300 | 0 / 0 | 0 / 60 / 0 | 0 / 60 | 15.9 MiB | [Polyp Dataset（Figshare）](https://figshare.com/articles/figure/Polyp_DataSet_zip/21221579) |
+| TN3K | 0 / 0 | 0 / 614 / 0 | 0 / 614 | 40.2 MiB | [TN3K 作者仓库](https://github.com/haifangong/TRFE-Net-for-thyroid-nodule-segmentation) |
+| OCT17 | 0 / 0 | 242 / 726 / 0 | 242 / 726 | 45.3 MiB | [OCT2017（Mendeley）](https://data.mendeley.com/datasets/rscbjbr9sj/2) |
+| HIS | 0 / 0 | 1,003 / 994 / 0 | 1,003 / 994 | 226.1 MiB | [VisualAD 作者仓库](https://github.com/7HHHHH/VisualAD) |
 
 **本地统计说明**
 
@@ -193,6 +232,12 @@
 - **Kvasir（Kvasir-SEG）**：这 1,000 张息肉图在原清单中列为测试图，也是 Endo 的完整训练集。两条记录合计时只在本行计入。
 - **Endo（EndoTect 2020 测试集）**：Endo.zip 完整版含 1,200 张息肉图。训练 1,000 张已计入 Kvasir，本行只计 200 张测试图。文件大小为包内测试目录的文件合计，含辅助标注；整包为 226.3 MiB。
 - **ISBI（ISIC 2016 Part 1）**：本地只收录分割测试集。meta.json 将 379 张病灶图全部标为异常，标签表示有病灶，良恶性另属其他任务。
+- **Br35H**：正常、异常各 1,500 张，全部列作测试图，只有图像级标签。
+- **CVC-300**：60 帧均为息肉图像，每帧有配对像素掩膜，全部列作测试图。
+- **TN3K**：614 张甲状腺结节超声图均为异常，有配对像素掩膜，全部列作测试图。
+- **OCT17**：Kermany OCT2017 的测试子集，正常 242 张、异常 726 张，只有图像级标签。
+- **HIS**：组织病理学图像，正常 1,003 张、异常 994 张，只有图像级标签。公开资料链接至 VisualAD 作者仓库。
+- **Br35H 至 HIS 五行**：来源为组内《2D 零样本异常检测数据集覆盖对照》中的本地实测环境统计，V2 补录。
 
 </details>
 
@@ -491,9 +536,10 @@
 | 数据集／版本 | 训练数 / 验证数 | 测试正常 / 测试异常 / 测试未标 | 全量正常 / 全量异常 | 文件大小 | [公开资料](https://example.org/) |
 ```
 
-初始来源：`二分类数据集清单.xlsx` 的「数据集汇总」，`多分类数据集清单.xlsx` 的「数据集汇总」「类别异常明细」，以及 `多分类数据集清单_工业医学农业.xlsx` 的「数据集汇总」「类别异常明细」「当前版本下载」。本页只转录这些清单中的统计和链接，未重新盘点数据包或核验外链可用性。
+初始来源：`二分类数据集清单.xlsx` 的「数据集汇总」，`多分类数据集清单.xlsx` 的「数据集汇总」「类别异常明细」，以及 `多分类数据集清单_工业医学农业.xlsx` 的「数据集汇总」「类别异常明细」「当前版本下载」，以及《2D 零样本异常检测数据集覆盖对照》（`数据集覆盖对照.md`）的「本地多出的数据集」。本页只转录这些清单中的统计和链接，未重新盘点数据包或核验外链可用性。
 
 ## 版本记录
 
 - **V2（2026-12-14）**：依据 `多分类数据集清单_工业医学农业.xlsx` 新增医学多分类 3 套（Figshare 脑肿瘤 MRI、BKAI-IGH NeoPolyp-Small、ISIC 2017）和农业多分类 3 套（PlantSeg、RiceSeg、Strawberry Disease），并补充划分、下载文件与标签明细。新清单中的 4 套工业多分类（visa_extended、MAD-Real、MAD-Sim、MPDD）已在 V1 登记，原有内容不改，只补充异常种类数、评测口径和当前版本下载文件。
+- **V2 补充（2026-12-14）**：依据 `数据集覆盖对照.md` 新增工业二分类 4 套（KSDD2、KSDD2（VisualAD-Author）、MTD、RSDD）、合成训练数据 1 套（AnomalyVFM_Synthetic_Dataset）和医学二分类 5 套（Br35H、CVC-300、TN3K、OCT17、HIS），并补充 BrainTumor／BrainMRI 等命名对照提醒。对照表中两边共有的 18 套与组内已有的 6 套沿用原内容，未改动。
 - **V1（2026-11-20）**：由二分类与多分类两份初始清单整理。
